@@ -104,6 +104,9 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
+        # 构建任务会把重新生成的 docs 提交到 main；这里必须检出 main 的最新提交，
+        # 否则部署的还是本次运行开始时的旧 docs
+        ref: main
         token: ${{ secrets.GITHUB_TOKEN }}
         fetch-depth: 0
 
