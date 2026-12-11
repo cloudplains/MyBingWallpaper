@@ -76,7 +76,7 @@ public class WebSiteGenerator {
         // 替换图片列表
         indexHtml = replaceImgList(indexHtml, bingImages.size() > 30 ? bingImages.subList(0, 30) : bingImages);
         // 替换底部月度历史
-        indexHtml = replaceMonthHistory(indexHtml, monthMap, null);
+        indexHtml = replaceMonthHistory(indexHtml, monthMap);
         // 写到文件
         htmlFileUtils.writeIndexHtml(indexHtml);
     }
@@ -141,7 +141,7 @@ public class WebSiteGenerator {
             // 替换图片列表
             html = replaceImgList(html, bingImages);
             // 替换底部月度历史
-            html = replaceMonthHistory(html, monthMap, month);
+            html = replaceMonthHistory(html, monthMap);
             // 写到文件
             htmlFileUtils.writeMonthHtml(month, html);
         }
@@ -191,18 +191,21 @@ public class WebSiteGenerator {
      *
      * @param html     模板
      * @param monthMap 月度归档
-     * @param nowMonth 当前月份
      * @return 替换后的页面
      */
-    public String replaceMonthHistory(String html, Map<String, List<Images>> monthMap, String nowMonth) {
+    public String replaceMonthHistory(String html, Map<String, List<Images>> monthMap) {
         StringBuilder monthHistory = new StringBuilder();
+        int index = 0;
         for (String month : monthMap.keySet()) {
-            String history = MonthHistory.getMonthHistory(month + ".html", month);
-            if (month.equals(nowMonth)) {
-                history = history.replace(MonthHistory.VAR_MONTH_HISTORY_MONTH_COLOR,
-                    MonthHistory.VAR_MONTH_HISTORY_NOW_MONTH_COLOR);
+            if (index > 0 && index % 8 != 0) {
+                monthHistory.append(" | ");
             }
-            monthHistory.append(history).append(" ");
+            monthHistory.append(MonthHistory.getMonthHistory(month + ".html", month));
+            index++;
+            // 与 README 一致：每行 8 个月份
+            if (index % 8 == 0) {
+                monthHistory.append("<br>");
+            }
         }
         return html.replace(MonthHistory.VAR_MONTH_HISTORY, monthHistory.toString());
     }

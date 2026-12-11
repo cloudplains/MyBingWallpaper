@@ -76,11 +76,10 @@ public final class HtmlConstant {
      */
     public static final class MonthHistory {
         public static final String VAR_MONTH_HISTORY = "${month_history}";
-        public static final String VAR_MONTH_HISTORY_NOW_MONTH_COLOR = "w3-green";
-        public static final String VAR_MONTH_HISTORY_MONTH_COLOR = "w3-light-grey";
         private static final String VAR_MONTH_HISTORY_HREF_URL = "${month_href_url}";
         private static final String VAR_MONTH_HISTORY_HREF_TITLE = "${month_href_title}";
-        private static final String MONTH_HISTORY_HREF = "<a class=\"w3-tag w3-button w3-hover-green w3-light-grey w3-margin-bottom\" href=\"${month_href_url}\">${month_href_title}</a>";
+        /** 与 README 的“历史归档”保持一致：纯文字链接，分隔符和换行由 replaceMonthHistory 控制。 */
+        private static final String MONTH_HISTORY_HREF = "<a href=\"${month_href_url}\">${month_href_title}</a>";
 
         public static String getMonthHistory(String url, String title) {
             String result = MONTH_HISTORY_HREF.replace(VAR_MONTH_HISTORY_HREF_URL, url);
