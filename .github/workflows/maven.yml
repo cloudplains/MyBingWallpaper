@@ -1,13 +1,13 @@
-﻿name: Java CI with Maven and Deploy
+name: Java CI with Maven and Deploy
 
 on:
   push:
     branches: [ main ]
   schedule:
     - cron: '2 23 * * *'   # 每天中国时间7点2分 (UTC时间23点2分)
-    - cron: '2 0 * * *'    # 新增：每天中国时间8点2分 (UTC时间0点2分)
+    - cron: '2 0 * * *'    # 每天中国时间8点2分 (UTC时间0点2分)
   workflow_dispatch:        # 支持手动触发
-  pull_request:            # 当特定文件变化时也触发
+  pull_request:
     branches: [ main ]
     paths:
       - 'src/**'
@@ -19,12 +19,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "build-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
     - uses: actions/checkout@v4
@@ -32,17 +33,17 @@ jobs:
         token: ${{ secrets.GITHUB_TOKEN }}
         submodules: recursive
         fetch-depth: 0
-    
+
     - name: Set up JDK 8
       uses: actions/setup-java@v4
       with:
         java-version: '8'
         distribution: 'temurin'
         cache: 'maven'
-    
+
     - name: Display current date
       run: date
-    
+
     - name: Validate project structure
       run: |
         echo "项目文件检查:"
@@ -51,80 +52,69 @@ jobs:
           echo "错误: pom.xml 文件不存在"
           exit 1
         fi
-    
+
     - name: Build with Maven
       run: mvn -B clean compile
-      
+
     - name: Run Java Application
       run: mvn -B exec:java -Dexec.mainClass="com.wdbyte.bing.Wallpaper"
-    
+
     - name: Check generated files
       run: |
         echo "生成的文件:"
         find . -name "*.md" -o -name "*.jpg" -o -name "*.png" | head -20
         ls -la picture/ 2>/dev/null || echo "picture目录不存在"
         ls -la docs/ 2>/dev/null || echo "docs目录不存在"
-    
+
     - name: Commit and push changes
       run: |
         git config --local user.email "actions@github.com"
         git config --local user.name "github-actions[bot]"
-        
+
         # 检查是否有更改
         git status
-        
+
         # 添加所有生成的文件
         git add README.md bing-wallpaper.md picture/ docs/ zh-cn/ || echo "某些文件不存在，跳过"
-        
+
         # 检查是否有 staged 的更改
         if git diff --staged --quiet; then
           echo "没有更改需要提交"
           exit 0
         fi
-        
+
         # 提交更改
         git commit -m "Auto update: $(date +'%Y-%m-%d %H:%M')"
-        
+
         # 推送更改
         git push
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    
+    # 与构建任务分开：否则新一次构建会取消正在进行中的部署
+    concurrency:
+      group: "pages"
+      cancel-in-progress: true
+
     steps:
     - uses: actions/checkout@v4
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         fetch-depth: 0
-    
+
     - name: Setup Pages
       uses: actions/configure-pages@v4
-    
-    - name: Setup Java (for docs generation)
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '8'
-    
-    - name: Rebuild docs (if needed)
-      run: |
-        # 检查 docs 目录是否存在且有内容
-        if [ -d "docs" ] && [ "$(ls -A docs)" ]; then
-          echo "Docs目录已存在，跳过重建"
-        else
-          echo "重新生成文档"
-          mvn -B exec:java -Dexec.mainClass="com.wdbyte.bing.Wallpaper"
-        fi
-    
+
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3
       with:
         path: ./docs
-    
+
     - name: Deploy to GitHub Pages
       id: deployment
       uses: actions/deploy-pages@v4

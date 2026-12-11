@@ -7,66 +7,67 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import com.wdbyte.bing.LogUtils;
+import com.wdbyte.bing.RegionConfig;
 
 /**
+ * 静态页面与 images.json 的读写工具。
+ *
+ * <p>模板固定在 {@code docs/} 下，输出根目录由 {@link RegionConfig} 决定。
+ * 读取统一使用 UTF-8，否则中文模板在中文 Windows 上会被按 GBK 解码成乱码。
+ *
  * @author niulang
  * @date 2022/08/18
  */
-public class HtmlFileUtils {
+public final class HtmlFileUtils {
 
-    public static Path BING_HTML_ROOT = Paths.get("docs/");
-    private static Path BING_HTML_INDEX_TEMPLATE = Paths.get("docs/bing-template.html");
-    private static Path BING_HTML_DETAIL_TEMPLATE = Paths.get("docs/bing-detail.html");
-    private static Path BING_HTML_IMAGES_JSON = Paths.get("docs/images.json");
+    private static final Path BING_HTML_INDEX_TEMPLATE = Paths.get("docs/bing-template.html");
+    private static final Path BING_HTML_DETAIL_TEMPLATE = Paths.get("docs/bing-detail.html");
+    private static final Path BING_HTML_IMAGES_JSON = Paths.get("docs/images.json");
 
-    public static String readImagesJson() throws IOException {
-        byte[] bytes = Files.readAllBytes(BING_HTML_IMAGES_JSON);
-        return new String(bytes);
-    }
-    public static void writeImagesJson(String json) throws IOException {
-        Path path = BING_HTML_IMAGES_JSON;
-        write(path, json);
+    private final RegionConfig config;
+
+    public HtmlFileUtils(RegionConfig config) {
+        this.config = config;
     }
 
-    public static String readIndexTemplateFile() throws IOException {
-        byte[] bytes = Files.readAllBytes(BING_HTML_INDEX_TEMPLATE);
-        return new String(bytes);
+    public String readImagesJson() throws IOException {
+        return new String(Files.readAllBytes(BING_HTML_IMAGES_JSON), StandardCharsets.UTF_8);
     }
 
-    public static String readDetailTemplateFile() throws IOException {
-        byte[] bytes = Files.readAllBytes(BING_HTML_DETAIL_TEMPLATE);
-        return new String(bytes);
+    public void writeImagesJson(String json) throws IOException {
+        write(BING_HTML_IMAGES_JSON, json);
     }
 
-    public static void writeIndexHtml(String html) throws IOException {
-        Path path = BING_HTML_ROOT.resolve("index.html");
-        write(path, html);
+    public String readIndexTemplateFile() throws IOException {
+        return new String(Files.readAllBytes(BING_HTML_INDEX_TEMPLATE), StandardCharsets.UTF_8);
     }
 
-    public static void writeToday(String html) throws IOException {
-        Path path = BING_HTML_ROOT.resolve("today");
-        write(path, html);
+    public String readDetailTemplateFile() throws IOException {
+        return new String(Files.readAllBytes(BING_HTML_DETAIL_TEMPLATE), StandardCharsets.UTF_8);
     }
 
-    public static void writeDetailHtml(String html, String urlPath) throws IOException {
-        Path path = BING_HTML_ROOT.resolve(urlPath);
-        write(path, html);
+    public void writeIndexHtml(String html) throws IOException {
+        write(config.getHtmlRoot().resolve("index.html"), html);
     }
 
-    private static void write(Path path, String html) throws IOException {
-        if (!Files.exists(path)) {
-            Path parent = path.getParent();
-            if (!Files.exists(parent)) {
-                Files.createDirectory(parent);
-            }
-            Files.createFile(path);
+    public void writeToday(String html) throws IOException {
+        write(config.getHtmlRoot().resolve("today"), html);
+    }
+
+    public void writeDetailHtml(String html, String urlPath) throws IOException {
+        write(config.getHtmlRoot().resolve(urlPath), html);
+    }
+
+    public void writeMonthHtml(String month, String html) throws IOException {
+        write(config.getHtmlRoot().resolve(month + ".html"), html);
+    }
+
+    private void write(Path path, String html) throws IOException {
+        Path parent = path.getParent();
+        if (parent != null && !Files.exists(parent)) {
+            Files.createDirectories(parent);
         }
         Files.write(path, html.getBytes(StandardCharsets.UTF_8));
-        LogUtils.log("html write to %s", path.toString());
-    }
-
-    public static void writeMonthHtml(String month, String html) throws IOException {
-        Path path = BING_HTML_ROOT.resolve(month + ".html");
-        write(path, html);
+        LogUtils.log("html write to %s", path);
     }
 }

@@ -8,30 +8,41 @@
     <artifactId>bing-wallpaper</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
+    <name>bing-wallpaper</name>
+    <description>æŠ“å–å¿…åº”æ¯æ—¥å£çº¸ï¼Œå½’æ¡£å¹¶ç”Ÿæˆé™æ€ç«™ç‚¹</description>
+    <url>https://github.com/cloudplains/MyBingWallpaper</url>
 
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
+        <fastjson.version>2.0.66</fastjson.version>
+        <junit.version>5.10.2</junit.version>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>fastjson</artifactId>
-            <version>2.0.47</version>
+            <version>${fastjson.version}</version>
         </dependency>
-        <!-- Ìí¼Ó HTTP ¿Í»§¶ËÒÀÀµ -->
         <dependency>
-            <groupId>org.apache.httpcomponents</groupId>
-            <artifactId>httpclient</artifactId>
-            <version>4.5.14</version>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -43,7 +54,7 @@
                 </configuration>
             </plugin>
 
-            <!-- ÓÃÓÚÖ±½ÓÔËĞĞÖ÷Àà -->
+            <!-- ç”¨äºç›´æ¥è¿è¡Œä¸»ç±» -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -80,7 +91,7 @@
                 </executions>
             </plugin>
 
-            <!-- ÓÃÓÚ´´½¨¿ÉÖ´ĞĞ JAR -->
+            <!-- ç”¨äºåˆ›å»ºå¯æ‰§è¡Œ JAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>

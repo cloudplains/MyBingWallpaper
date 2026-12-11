@@ -1,228 +1,223 @@
 package com.wdbyte.bing;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * 文件操作工具类
+ * 存档文件（bing-wallpaper.md / README.md / 月度 README）读写工具。
+ *
+ * <p>统一使用 UTF-8：这些文件里包含中文描述，使用平台默认字符集
+ * 在中文 Windows（GBK）上会把文件写成非法 UTF-8，下次读取直接抛异常。
  *
  * @author niujinpeng
  * @date 2021/02/08
  * @link https://github.com/niumoo
  */
-public class BingFileUtils {
+public final class BingFileUtils {
 
-    public static Path README_PATH = Paths.get("README.md");
-    public static Path BING_PATH = Paths.get("bing-wallpaper.md");
+    private static final String TITLE = "## Bing Wallpaper";
+    private static final String ARCHIVE_TITLE = "### 历史归档：";
+    /** 解码失败时产生的替换字符，用于识别历史乱码数据。 */
+    private static final char REPLACEMENT_CHAR = '\uFFFD';
+    private static final Pattern MD_LINE = Pattern.compile("^(\\d{4}-\\d{2}-\\d{2}) \\| \\[(.*?)\\]\\((\\S+)\\)$");
 
-    public static Path MONTH_PATH = Paths.get("picture/");
+    private BingFileUtils() {
+    }
 
     /**
-     * 读取 bing-wallpaper.md
+     * 读取 bing-wallpaper.md，按日期倒序返回（最新在前）。
      *
-     * @return
-     * @throws IOException
+     * @param config 区域配置
+     * @return 存档记录，文件不存在时返回空列表
+     * @throws IOException 读取失败
      */
-    public static List<Images> readBing() throws IOException {
-        if (!Files.exists(BING_PATH)) {
-            Path parent = BING_PATH.getParent();
-            if (!Files.exists(parent)) {
-                Files.createDirectory(parent);
+    public static List<Images> readBing(RegionConfig config) throws IOException {
+        Path path = config.getBingPath();
+        List<Images> images = new ArrayList<>();
+        if (!Files.exists(path)) {
+            createParentDirectories(path);
+            Files.write(path, new byte[0]);
+            return images;
+        }
+        for (String line : Files.readAllLines(path, StandardCharsets.UTF_8)) {
+            String trimmed = line.trim();
+            if (trimmed.isEmpty() || trimmed.startsWith("##")) {
+                continue;
             }
-            Files.createFile(BING_PATH);
+            Matcher matcher = MD_LINE.matcher(trimmed);
+            if (matcher.matches()) {
+                images.add(new Images(matcher.group(2), matcher.group(1), matcher.group(3)));
+            } else {
+                LogUtils.log("skip malformed line in %s: %s", path, trimmed);
+            }
         }
-        List<String> allLines = Files.readAllLines(BING_PATH);
-        allLines = allLines.stream().filter(s -> !s.isEmpty()).collect(Collectors.toList());
-        List<Images> imgList = new ArrayList<>();
-        imgList.add(new Images());
-        for (int i = 1; i < allLines.size(); i++) {
-            String s = allLines.get(i).trim();
-            int descEnd = s.indexOf("]");
-            int urlStart = s.lastIndexOf("(") + 1;
-
-            String date = s.substring(0, 10);
-            String desc = s.substring(14, descEnd);
-            String url = s.substring(urlStart, s.length() - 1);
-            imgList.add(new Images(desc, date, url));
-        }
-        LogUtils.log("read bing wallpaper,path:%s,size:%d", BING_PATH.toString(), imgList.size());
-        return imgList;
+        LogUtils.log("read bing wallpaper,path:%s,size:%d", path, images.size());
+        return images;
     }
 
     /**
-     * 写入 bing-wallpaper.md
+     * 写入 bing-wallpaper.md。
      *
-     * @param imgList
-     * @throws IOException
+     * @param config 区域配置
+     * @param images 存档记录
+     * @throws IOException 写入失败
      */
-    public static void writeBing(List<Images> imgList) throws IOException {
-        if (!Files.exists(BING_PATH)) {
-            Files.createFile(BING_PATH);
+    public static void writeBing(RegionConfig config, List<Images> images) throws IOException {
+        Path path = config.getBingPath();
+        createParentDirectories(path);
+        StringBuilder sb = new StringBuilder();
+        sb.append(TITLE).append(System.lineSeparator());
+        for (Images image : images) {
+            sb.append(image.formatMarkdown())
+                .append(System.lineSeparator())
+                .append(System.lineSeparator());
         }
-        Files.write(BING_PATH, "## Bing Wallpaper".getBytes());
-        Files.write(BING_PATH, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        for (Images images : imgList) {
-            Files.write(BING_PATH, images.formatMarkdown().getBytes(), StandardOpenOption.APPEND);
-            Files.write(BING_PATH, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-            Files.write(BING_PATH, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        }
-        LogUtils.log("write bing wallpaper,path:%s,size:%d", BING_PATH.toString(), imgList.size());
+        Files.write(path, sb.toString().getBytes(StandardCharsets.UTF_8));
+        LogUtils.log("write bing wallpaper,path:%s,size:%d", path, images.size());
     }
 
     /**
-     * 读取 README.md
+     * 把最新的一条记录合并进存档：同一张图片只保留一条，并保持原有先后顺序。
      *
-     * @return
-     * @throws IOException
+     * <p>去重依据是图片地址而不是日期——必应偶尔会在同一天更换图片，
+     * 按日期去重会丢掉其中一张。描述带乱码（U+FFFD）的旧记录会被同名干净记录覆盖。
+     *
+     * @param images 已有存档
+     * @param newest 本次抓取到的新记录
+     * @return 合并后的存档
      */
-    public static List<Images> readReadme() throws IOException {
-        if (!Files.exists(README_PATH)) {
-            Files.createFile(README_PATH);
+    public static List<Images> mergeByUrl(List<Images> images, Images newest) {
+        LinkedHashMap<String, Images> byUrl = new LinkedHashMap<>();
+        if (newest != null && newest.getSimpleUrl() != null && !newest.getSimpleUrl().isEmpty()) {
+            byUrl.put(newest.getSimpleUrl(), newest);
         }
-        List<String> allLines = Files.readAllLines(README_PATH);
-        List<Images> imgList = new ArrayList<>();
-        for (int i = 3; i < allLines.size(); i++) {
-            String content = allLines.get(i);
-            Arrays.stream(content.split("\\|"))
-                .filter(s -> !s.isEmpty())
-                .map(s -> {
-                    int dateStartIndex = s.indexOf("[", 3) + 1;
-                    int urlStartIndex = s.indexOf("(", 4) + 1;
-                    String date = s.substring(dateStartIndex, dateStartIndex + 10);
-                    String url = s.substring(urlStartIndex, s.length() - 1);
-                    return new Images(null, date, url);
-                })
-                .forEach(imgList::add);
+        for (Images image : images) {
+            String key = image.getSimpleUrl();
+            if (key == null || key.isEmpty()) {
+                continue;
+            }
+            Images exists = byUrl.get(key);
+            if (exists == null || isCorrupted(exists.getDesc()) && !isCorrupted(image.getDesc())) {
+                byUrl.put(key, image);
+            }
         }
-        return imgList;
+        return new ArrayList<>(byUrl.values());
     }
 
     /**
-     * 写入 README.md
+     * 判断文本是否含有解码失败留下的替换字符（U+FFFD）。
      *
-     * @param imgList
-     * @throws IOException
+     * @param text 待检查文本
+     * @return 含替换字符时返回 true
      */
-    public static void writeReadme(List<Images> imgList) throws IOException {
-        if (!Files.exists(README_PATH)) {
-            Files.createFile(README_PATH);
-        }
-        List<Images> imagesList = new ArrayList<>(0);
-        if (imgList.size() > 30) {
-            imagesList = imgList.subList(0, 30);
-        } else {
-            imagesList = imgList;
-        }
-        writeFile(README_PATH, imagesList, null);
+    public static boolean isCorrupted(String text) {
+        return text != null && text.indexOf(REPLACEMENT_CHAR) >= 0;
+    }
 
-        Files.write(README_PATH, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        // 归档
-        Files.write(README_PATH, "### 历史归档：".getBytes(), StandardOpenOption.APPEND);
-        Files.write(README_PATH, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        List<String> dateList = imgList.stream()
+    /**
+     * 写入 README.md：前 30 条 + 月度归档链接。
+     *
+     * @param config 区域配置
+     * @param images 存档记录
+     * @throws IOException 写入失败
+     */
+    public static void writeReadme(RegionConfig config, List<Images> images) throws IOException {
+        Path path = config.getReadmePath();
+        createParentDirectories(path);
+        List<Images> recent = images.size() > 30 ? images.subList(0, 30) : images;
+
+        StringBuilder sb = new StringBuilder();
+        appendImageTable(sb, recent, null);
+        sb.append(System.lineSeparator());
+        sb.append(ARCHIVE_TITLE).append(System.lineSeparator());
+        List<String> months = images.stream()
             .map(Images::getDate)
             .map(date -> date.substring(0, 7))
             .distinct()
             .collect(Collectors.toList());
-        int i = 0;
-        for (String date : dateList) {
-            String link = String.format("[%s](/%s/%s/) | ", date, MONTH_PATH.toString(), date);
-            Files.write(README_PATH, link.getBytes(), StandardOpenOption.APPEND);
-            i++;
-            if (i % 8 == 0) {
-                Files.write(README_PATH, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
+        int index = 0;
+        for (String month : months) {
+            sb.append(String.format("[%s](/%s/%s/) | ", month, config.getMonthPath(), month));
+            index++;
+            if (index % 8 == 0) {
+                sb.append(System.lineSeparator());
             }
         }
+        Files.write(path, sb.toString().getBytes(StandardCharsets.UTF_8));
     }
 
-
     /**
-     * 按月份写入图片信息
+     * 按月份写入 picture/&lt;月份&gt;/README.md。
      *
-     * @param imgList
-     * @throws IOException
+     * @param config 区域配置
+     * @param images 存档记录
+     * @throws IOException 写入失败
      */
-    public static void writeMonthInfo(List<Images> imgList) throws IOException {
-        Map<String, List<Images>> monthMap = convertImgListToMonthMap(imgList);
-        for (String key : monthMap.keySet()) {
-            Path path = MONTH_PATH.resolve(key);
-            if (!Files.exists(path)) {
-                Files.createDirectories(path);
-            }
-            path = path.resolve("README.md");
-            writeFile(path, monthMap.get(key), key);
+    public static void writeMonthInfo(RegionConfig config, List<Images> images) throws IOException {
+        for (Map.Entry<String, List<Images>> entry : convertImgListToMonthMap(images).entrySet()) {
+            Path path = config.getMonthPath().resolve(entry.getKey()).resolve("README.md");
+            createParentDirectories(path);
+            StringBuilder sb = new StringBuilder();
+            appendImageTable(sb, entry.getValue(), entry.getKey());
+            Files.write(path, sb.toString().getBytes(StandardCharsets.UTF_8));
         }
     }
 
     /**
-     * 转换图片列表为月度 Map
+     * 转换图片列表为月度 Map，保持出现顺序。
      *
-     * @param imagesList
-     * @return
+     * @param images 存档记录
+     * @return 月份 -&gt; 该月记录
      */
-    public static Map<String, List<Images>> convertImgListToMonthMap( List<Images> imagesList){
+    public static Map<String, List<Images>> convertImgListToMonthMap(List<Images> images) {
         Map<String, List<Images>> monthMap = new LinkedHashMap<>();
-        for (Images images : imagesList) {
-            if (images.getUrl() == null){
+        for (Images image : images) {
+            if (image.getUrl() == null || image.getDate() == null) {
                 continue;
             }
-            String key = images.getDate().substring(0, 7);
-            if (monthMap.containsKey(key)) {
-                monthMap.get(key).add(images);
-            } else {
-                ArrayList<Images> list = new ArrayList<>();
-                list.add(images);
-                monthMap.put(key, list);
-            }
+            monthMap.computeIfAbsent(image.getDate().substring(0, 7), key -> new ArrayList<>()).add(image);
         }
         return monthMap;
     }
 
     /**
-     * 写入图片列表到指定位置
-     *
-     * @param path
-     * @param imagesList
-     * @param name
-     * @throws IOException
+     * 生成三列图片表格，与历史输出格式保持一致。
      */
-    private static void writeFile(Path path, List<Images> imagesList, String name) throws IOException {
-        if (!Files.exists(path)) {
-            Files.createFile(path);
+    private static void appendImageTable(StringBuilder sb, List<Images> imagesList, String name) {
+        String title = name == null ? TITLE : TITLE + " (" + name + ")";
+        sb.append(title).append(System.lineSeparator());
+        if (imagesList.isEmpty()) {
+            return;
         }
-        String title = "## Bing Wallpaper";
-        if (name != null) {
-            title = "## Bing Wallpaper (" + name + ")";
-        }
-        Files.write(path, title.getBytes());
-        Files.write(path, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        Files.write(path, imagesList.get(0).toLarge().getBytes(), StandardOpenOption.APPEND);
-        Files.write(path, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        Files.write(path, "|      |      |      |".getBytes(), StandardOpenOption.APPEND);
-        Files.write(path, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        Files.write(path, "| :----: | :----: | :----: |".getBytes(), StandardOpenOption.APPEND);
-        Files.write(path, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
-        int i = 1;
+        sb.append(imagesList.get(0).toLarge()).append(System.lineSeparator());
+        sb.append("|      |      |      |").append(System.lineSeparator());
+        sb.append("| :----: | :----: | :----: |").append(System.lineSeparator());
+        int index = 1;
         for (Images images : imagesList) {
-            Files.write(path, ("|" + images.toString()).getBytes(), StandardOpenOption.APPEND);
-            if (i % 3 == 0) {
-                Files.write(path, "|".getBytes(), StandardOpenOption.APPEND);
-                Files.write(path, System.lineSeparator().getBytes(), StandardOpenOption.APPEND);
+            sb.append("|").append(images.toString());
+            if (index % 3 == 0) {
+                sb.append("|").append(System.lineSeparator());
             }
-            i++;
+            index++;
         }
-        if (i % 3 != 1) {
-            Files.write(path, "|".getBytes(), StandardOpenOption.APPEND);
+        if (index % 3 != 1) {
+            sb.append("|");
         }
     }
 
+    private static void createParentDirectories(Path path) throws IOException {
+        Path parent = path.getParent();
+        if (parent != null && !Files.exists(parent)) {
+            Files.createDirectories(parent);
+        }
+    }
 }
