@@ -247,18 +247,25 @@
             for (let i = 0; i < lines.length; i++) {
                 const line = lines[i].trim();
                 
-                // 匹配表格行
+                // 匹配表格行；一行里有 3 个单元格，逐格解析
                 if (line.startsWith('|') && line.includes('download 4k')) {
-                    const imgMatch = line.match(/!\[\]\((.*?)\)/);
-                    const dateMatch = line.match(/(\d{4}-\d{2}-\d{2})/);
-                    const downloadMatch = line.match(/\[download 4k\]\((.*?)\)/);
-                    
-                    if (imgMatch && dateMatch) {
-                        wallpapers.push({
-                            thumbnail: imgMatch[1],
-                            date: dateMatch[1],
-                            downloadUrl: downloadMatch ? downloadMatch[1] : ''
-                        });
+                    const cells = line.split('|');
+                    for (let j = 0; j < cells.length; j++) {
+                        const cell = cells[j].trim();
+                        if (!cell) {
+                            continue;
+                        }
+                        const imgMatch = cell.match(/!\[\]\((.*?)\)/);
+                        const dateMatch = cell.match(/(\d{4}-\d{2}-\d{2})/);
+                        const downloadMatch = cell.match(/\[download 4k\]\((.*?)\)/);
+                        
+                        if (imgMatch && dateMatch) {
+                            wallpapers.push({
+                                thumbnail: imgMatch[1],
+                                date: dateMatch[1],
+                                downloadUrl: downloadMatch ? downloadMatch[1] : ''
+                            });
+                        }
                     }
                 }
             }
@@ -292,7 +299,7 @@
             if (data.featured) {
                 html += `
                     <div class="today-wallpaper">
-                        
+                        <img class="today-image" src="${data.featured.thumbnail}" alt="${data.featured.title}">
                         <div class="today-title">${data.featured.title}</div>
                         <div class="today-date">${data.featured.date}</div>
                         <a href="${data.featured.imageUrl}" class="today-download" target="_blank">下载 4K 壁纸</a>
@@ -309,7 +316,7 @@
                     html += `
                         <div class="wallpaper-item">
                             <a href="${imageUrl}" target="_blank">
-                                
+                                <img class="wallpaper-image" src="${wallpaper.thumbnail}" alt="${wallpaper.date}" loading="lazy">
                             </a>
                             <div class="wallpaper-info">
                                 <div class="wallpaper-date">${wallpaper.date}</div>
