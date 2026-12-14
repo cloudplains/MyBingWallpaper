@@ -107,8 +107,9 @@
             .thumb-grid{ grid-template-columns: 1fr; gap: 14px; }
             .bgimg-header,
             .smallImg-header{
+                /* 按视口宽度算高度（16:9），contain 下不留白 */
                 background-size: contain;
-                min-height: 45vh;
+                height: 56vw;
             }
             .hero-bar{ padding: 10px; }
             .hero-title{ font-size: 17px; }
