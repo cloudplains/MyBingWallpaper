@@ -160,30 +160,32 @@
             opacity: .85;
         }
         .lightbox-links a:hover{ opacity: 1; }
-        .hero-caption{
-            max-width: 34%;
-            text-align: right;
+        .hero-bar{
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 10px 16px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
         }
-        .hero-caption h1,
-        .hero-caption h5{
-            margin: 0 0 2px;
-            text-shadow: 0 1px 4px rgba(0,0,0,.6);
+        .hero-title{
+            font-size: 20px;
+            font-weight: 600;
         }
         .hero-desc{
-            margin: 0;
+            flex: 1;
+            min-width: 200px;
+            color: #555;
             font-size: 14px;
-            text-shadow: 0 1px 3px rgba(0,0,0,.65);
         }
         .hero-dl{
-            display: inline-block;
-            margin-top: 6px;
-            font-size: 13px;
-            color: #fff;
-            text-decoration: underline;
-            text-shadow: 0 1px 3px rgba(0,0,0,.6);
+            font-size: 14px;
+            color: #1a5fb4;
+            text-decoration: none;
         }
         .hero-dl:hover{
-            opacity: .8;
+            text-decoration: underline;
         }
     </style>
     <script>
@@ -227,15 +229,11 @@
 </script>
 <body>
 <div class="smallImg-header"></div> <!-- 模糊的小图 -->
-<div class="bgimg-header">
-    <div class="w3-display-topright w3-padding w3-text-white hero-caption">
-        <h1 class="w3-hide-medium w3-hide-small w3-xxlarge">Bing Wallpaper(2022-04)</h1>
-        <div class="w3-text-light-grey">
-            <p class="hero-desc">A young coast redwood sprouting out of an old log in Prairie Creek Redwoods State Park, California (© Hutch Axilrod/Getty Images)</p>
-        </div>
-        <h5 class="w3-hide-large" style="white-space:nowrap">Bing Wallpaper</h5>
-        <a class="hero-dl" href="https://cn.bing.com/th?id=OHR.RedwoodSprout_EN-US2459675162_UHD.jpg" target="_blank">下载 4K</a>
-    </div>
+<div class="bgimg-header"></div>
+<div class="hero-bar">
+    <span class="hero-title">Bing Wallpaper(2022-04)</span>
+    <span class="hero-desc">A young coast redwood sprouting out of an old log in Prairie Creek Redwoods State Park, California (© Hutch Axilrod/Getty Images)</span>
+    <a class="hero-dl" href="https://cn.bing.com/th?id=OHR.RedwoodSprout_EN-US2459675162_UHD.jpg" target="_blank">下载 4K</a>
 </div>
 <menu class="w3-display-container w3-content w3-center" style="max-width:100%; height: 10px">
     <div class="w3-bar w3-light-grey w3-round w3-display-bottommiddle w3-card  w3-round-xlarge">
