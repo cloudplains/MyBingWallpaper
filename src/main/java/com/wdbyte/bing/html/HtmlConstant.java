@@ -36,6 +36,7 @@ public final class HtmlConstant {
      */
     public static final class Head {
         public static final String HEAD_IMG_URL = "${head_img_url}";
+        public static final String HEAD_IMG_FULL_URL = "${head_img_full_url}";
         public static final String HEAD_IMG_DESC = "${head_img_desc}";
         public static final String HEAD_TITLE = "${head_title}";
     }

@@ -169,6 +169,7 @@ public class WebSiteGenerator {
      */
     public String replaceHead(String html, Images images, String month) {
         html = html.replace(Head.HEAD_IMG_URL, images.getSimpleUrl());
+        html = html.replace(Head.HEAD_IMG_FULL_URL, images.getUrl());
         html = html.replace(Head.HEAD_IMG_DESC, images.getDesc());
         if (month != null) {
             html = html.replace(Head.HEAD_TITLE, "Bing Wallpaper(" + month + ")");
