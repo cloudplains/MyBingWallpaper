@@ -67,6 +67,80 @@
         .darkmode--activated .w3-third p {
             color:white;
         }
+        .thumb-grid{
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            padding: 4px 16px 16px;
+        }
+        .thumb{
+            position: relative;
+            text-align: center;
+        }
+        .thumb-img{
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: zoom-in;
+        }
+        .thumb-img:hover{
+            opacity: .85;
+        }
+        .thumb-meta{
+            font-size: 13px;
+            margin: 6px 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 900px){
+            .thumb-grid{ grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 600px){
+            .thumb-grid{ grid-template-columns: repeat(3, 1fr); }
+        }
+        .lightbox{
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, .92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-img{
+            max-width: 92vw;
+            max-height: 86vh;
+            box-shadow: 0 0 30px rgba(0, 0, 0, .6);
+        }
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next{
+            position: absolute;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            line-height: 1;
+        }
+        .lightbox-close{ top: 14px; right: 22px; font-size: 38px; }
+        .lightbox-prev,
+        .lightbox-next{
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 42px;
+            padding: 12px 16px;
+        }
+        .lightbox-prev{ left: 8px; }
+        .lightbox-next{ right: 8px; }
+        .lightbox-caption{
+            position: absolute;
+            bottom: 18px;
+            width: 100%;
+            text-align: center;
+            color: #eee;
+            font-size: 15px;
+        }
     </style>
     <script>
     var _hmt = _hmt || [];
@@ -138,100 +212,100 @@
 <div class="w3-main w3-content w3-padding" style="max-width:1200px;">
 
     <!-- First Photo Grid-->
-    <div class="w3-row-padding w3-padding-16 w3-center" id="img_list">
-        <div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.GardensVillandry_EN-US3529015856_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/30.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.GardensVillandry_EN-US3529015856_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-30 <a href="https://cn.bing.com/th?id=OHR.GardensVillandry_EN-US3529015856_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-30')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.OrangeImpala_EN-US3494359572_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/29.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.OrangeImpala_EN-US3494359572_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-29 <a href="https://cn.bing.com/th?id=OHR.OrangeImpala_EN-US3494359572_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-29')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.KilaueaCaldera_EN-US7764962675_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/28.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.KilaueaCaldera_EN-US7764962675_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-28 <a href="https://cn.bing.com/th?id=OHR.KilaueaCaldera_EN-US7764962675_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-28')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.RedwoodGrove_EN-US3412092024_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/27.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.RedwoodGrove_EN-US3412092024_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-27 <a href="https://cn.bing.com/th?id=OHR.RedwoodGrove_EN-US3412092024_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-27')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.MagellanicPenguin_EN-US3332048594_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/26.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.MagellanicPenguin_EN-US3332048594_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-26 <a href="https://cn.bing.com/th?id=OHR.MagellanicPenguin_EN-US3332048594_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-26')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.KenaiSpires_EN-US3294247007_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/25.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.KenaiSpires_EN-US3294247007_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-25 <a href="https://cn.bing.com/th?id=OHR.KenaiSpires_EN-US3294247007_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-25')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.GlobeTheatre_EN-US3262022178_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/24.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.GlobeTheatre_EN-US3262022178_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-24 <a href="https://cn.bing.com/th?id=OHR.GlobeTheatre_EN-US3262022178_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-24')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.YellowstoneSpring_EN-US2710865870_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/23.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.YellowstoneSpring_EN-US2710865870_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-23 <a href="https://cn.bing.com/th?id=OHR.YellowstoneSpring_EN-US2710865870_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-23')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.JoshuaStars_EN-US2563220033_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/22.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.JoshuaStars_EN-US2563220033_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-22 <a href="https://cn.bing.com/th?id=OHR.JoshuaStars_EN-US2563220033_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-22')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.BunnyLove_EN-US2535495337_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/21.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.BunnyLove_EN-US2535495337_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-21 <a href="https://cn.bing.com/th?id=OHR.BunnyLove_EN-US2535495337_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-21')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.ZionValley_EN-US2520458606_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/20.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.ZionValley_EN-US2520458606_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-20 <a href="https://cn.bing.com/th?id=OHR.ZionValley_EN-US2520458606_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-20')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.GoremeTurkey_EN-US1897945450_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/19.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.GoremeTurkey_EN-US1897945450_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-19 <a href="https://cn.bing.com/th?id=OHR.GoremeTurkey_EN-US1897945450_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-19')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.EcuadorBird_EN-US1037921621_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/18.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.EcuadorBird_EN-US1037921621_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-18 <a href="https://cn.bing.com/th?id=OHR.EcuadorBird_EN-US1037921621_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-18')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.KachinaBridge_EN-US1000475196_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/17.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.KachinaBridge_EN-US1000475196_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-17 <a href="https://cn.bing.com/th?id=OHR.KachinaBridge_EN-US1000475196_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-17')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.BeachArt_EN-US0911239616_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/16.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.BeachArt_EN-US0911239616_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-16 <a href="https://cn.bing.com/th?id=OHR.BeachArt_EN-US0911239616_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-16')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.SpottedDolphins_EN-US0872892049_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/15.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.SpottedDolphins_EN-US0872892049_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-15 <a href="https://cn.bing.com/th?id=OHR.SpottedDolphins_EN-US0872892049_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-15')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.ThailandPagodas_EN-US8039751329_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/14.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.ThailandPagodas_EN-US8039751329_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-14 <a href="https://cn.bing.com/th?id=OHR.ThailandPagodas_EN-US8039751329_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-14')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.SpaceFlight_EN-US8143075629_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/13.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.SpaceFlight_EN-US8143075629_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-13 <a href="https://cn.bing.com/th?id=OHR.SpaceFlight_EN-US8143075629_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-13')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.TulipsWindmill_EN-US8114977846_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/12.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.TulipsWindmill_EN-US8114977846_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-12 <a href="https://cn.bing.com/th?id=OHR.TulipsWindmill_EN-US8114977846_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-12')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.LittleFoxes_EN-US8078019606_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/11.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.LittleFoxes_EN-US8078019606_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-11 <a href="https://cn.bing.com/th?id=OHR.LittleFoxes_EN-US8078019606_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-11')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US8006377229_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/10.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US8006377229_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-10 <a href="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US8006377229_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-10')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US0374867860_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/10.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US0374867860_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-10 <a href="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US0374867860_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-10')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.ParoTsechu_EN-US0177055246_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/09.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.ParoTsechu_EN-US0177055246_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-09 <a href="https://cn.bing.com/th?id=OHR.ParoTsechu_EN-US0177055246_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-09')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.BeaverDay_EN-US0090956170_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/08.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.BeaverDay_EN-US0090956170_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-08 <a href="https://cn.bing.com/th?id=OHR.BeaverDay_EN-US0090956170_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-08')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.PeabodyBaltimore_EN-US0036943577_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/07.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.PeabodyBaltimore_EN-US0036943577_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-07 <a href="https://cn.bing.com/th?id=OHR.PeabodyBaltimore_EN-US0036943577_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-07')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.GaztelugatxeSunset_EN-US9970203395_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/06.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.GaztelugatxeSunset_EN-US9970203395_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-06 <a href="https://cn.bing.com/th?id=OHR.GaztelugatxeSunset_EN-US9970203395_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-06')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.CherryBlossomDC_EN-US9897772834_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/05.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.CherryBlossomDC_EN-US9897772834_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-05 <a href="https://cn.bing.com/th?id=OHR.CherryBlossomDC_EN-US9897772834_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-05')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.SaguaroRainbow_EN-US3149462337_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/04.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.SaguaroRainbow_EN-US3149462337_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-04 <a href="https://cn.bing.com/th?id=OHR.SaguaroRainbow_EN-US3149462337_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-04')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.UtahBadlands_EN-US3082813561_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/03.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.UtahBadlands_EN-US3082813561_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-03 <a href="https://cn.bing.com/th?id=OHR.UtahBadlands_EN-US3082813561_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-03')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.TicanFrog_EN-US3006346741_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/02.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.TicanFrog_EN-US3006346741_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-02 <a href="https://cn.bing.com/th?id=OHR.TicanFrog_EN-US3006346741_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-02')">喜欢</button></p>
-</div><div class="w3-third " style="position: relative;height:249px">
-  <img class="smallImg" src="https://cn.bing.com/th?id=OHR.ItalyOstuni_EN-US2964422003_UHD.jpg&pid=hp&w=50"  style="width:95%;" /><a href="day/202504/01.html"  target="_blank"> <img class="bigImg w3-hover-shadow" src="https://cn.bing.com/th?id=OHR.ItalyOstuni_EN-US2964422003_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" style="width:95%" onload="imgloading(this)"></a>
- <p>2025-04-01 <a href="https://cn.bing.com/th?id=OHR.ItalyOstuni_EN-US2964422003_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-01')">喜欢</button></p>
+    <div class="thumb-grid" id="img_list">
+        <div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.GardensVillandry_EN-US3529015856_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.GardensVillandry_EN-US3529015856_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-30" data-desc="Formal garden at Château de Villandry, Loire Valley, France (© Mint Images/Getty Images)" alt="2025-04-30" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/30.html">2025-04-30</a> <a href="https://cn.bing.com/th?id=OHR.GardensVillandry_EN-US3529015856_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-30')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.OrangeImpala_EN-US3494359572_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.OrangeImpala_EN-US3494359572_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-29" data-desc="Impala with red-billed oxpecker in Moremi Game Reserve, Botswana (© Paul Souders/Getty Images)" alt="2025-04-29" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/29.html">2025-04-29</a> <a href="https://cn.bing.com/th?id=OHR.OrangeImpala_EN-US3494359572_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-29')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.KilaueaCaldera_EN-US7764962675_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.KilaueaCaldera_EN-US7764962675_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-28" data-desc="Halema'uma'u Crater's lava lake, Kīlauea Caldera, Hawai'i Volcanoes National Park, Hawaii (© Stephen Matera/Tandem Stills + Motion)" alt="2025-04-28" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/28.html">2025-04-28</a> <a href="https://cn.bing.com/th?id=OHR.KilaueaCaldera_EN-US7764962675_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-28')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.RedwoodGrove_EN-US3412092024_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.RedwoodGrove_EN-US3412092024_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-27" data-desc="Grove of redwoods in Redwood National and State Parks, California (© Bob Pool/Getty Images)" alt="2025-04-27" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/27.html">2025-04-27</a> <a href="https://cn.bing.com/th?id=OHR.RedwoodGrove_EN-US3412092024_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-27')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.MagellanicPenguin_EN-US3332048594_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.MagellanicPenguin_EN-US3332048594_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-26" data-desc="Magellanic penguins, Volunteer Point, Falkland Islands (© imageBROKER/Matthias Graben/Getty Images)" alt="2025-04-26" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/26.html">2025-04-26</a> <a href="https://cn.bing.com/th?id=OHR.MagellanicPenguin_EN-US3332048594_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-26')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.KenaiSpires_EN-US3294247007_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.KenaiSpires_EN-US3294247007_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-25" data-desc="Spire Cove in Kenai Fjords National Park, Seward, Alaska (© Wander Photography/Getty Images)" alt="2025-04-25" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/25.html">2025-04-25</a> <a href="https://cn.bing.com/th?id=OHR.KenaiSpires_EN-US3294247007_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-25')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.GlobeTheatre_EN-US3262022178_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.GlobeTheatre_EN-US3262022178_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-24" data-desc="Shakespeare's Globe, London, England (© Peter Dazeley/Getty Images)" alt="2025-04-24" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/24.html">2025-04-24</a> <a href="https://cn.bing.com/th?id=OHR.GlobeTheatre_EN-US3262022178_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-24')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.YellowstoneSpring_EN-US2710865870_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.YellowstoneSpring_EN-US2710865870_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-23" data-desc="Grand Prismatic Spring, Yellowstone National Park, Wyoming (© Ajith Kumar/Getty Images)" alt="2025-04-23" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/23.html">2025-04-23</a> <a href="https://cn.bing.com/th?id=OHR.YellowstoneSpring_EN-US2710865870_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-23')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.JoshuaStars_EN-US2563220033_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.JoshuaStars_EN-US2563220033_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-22" data-desc="Joshua trees under the Milky Way, California (© Chao Zhang/Getty Images)" alt="2025-04-22" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/22.html">2025-04-22</a> <a href="https://cn.bing.com/th?id=OHR.JoshuaStars_EN-US2563220033_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-22')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.BunnyLove_EN-US2535495337_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.BunnyLove_EN-US2535495337_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-21" data-desc="Wild baby rabbits in spring (© Fiona McAllister Photography/Getty Images)" alt="2025-04-21" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/21.html">2025-04-21</a> <a href="https://cn.bing.com/th?id=OHR.BunnyLove_EN-US2535495337_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-21')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.ZionValley_EN-US2520458606_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.ZionValley_EN-US2520458606_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-20" data-desc="Zion National Park, Utah (© Simon Dannhauer/Getty Images)" alt="2025-04-20" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/20.html">2025-04-20</a> <a href="https://cn.bing.com/th?id=OHR.ZionValley_EN-US2520458606_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-20')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.GoremeTurkey_EN-US1897945450_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.GoremeTurkey_EN-US1897945450_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-19" data-desc="Hot air balloons over Göreme Historical National Park in Cappadocia, Türkiye (© Anton Petrus/Getty Images)" alt="2025-04-19" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/19.html">2025-04-19</a> <a href="https://cn.bing.com/th?id=OHR.GoremeTurkey_EN-US1897945450_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-19')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.EcuadorBird_EN-US1037921621_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.EcuadorBird_EN-US1037921621_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-18" data-desc="Andean cocks-of-the-rock, Ecuador (© Kit Day/Alamy)" alt="2025-04-18" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/18.html">2025-04-18</a> <a href="https://cn.bing.com/th?id=OHR.EcuadorBird_EN-US1037921621_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-18')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.KachinaBridge_EN-US1000475196_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.KachinaBridge_EN-US1000475196_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-17" data-desc="Kachina Bridge, Natural Bridges National Monument, Utah (© Alan Majchrowicz/Getty Images)" alt="2025-04-17" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/17.html">2025-04-17</a> <a href="https://cn.bing.com/th?id=OHR.KachinaBridge_EN-US1000475196_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-17')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.BeachArt_EN-US0911239616_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.BeachArt_EN-US0911239616_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-16" data-desc="Beach art by Zarpõ at plage de Sauveterre, Les Sables-d'Olonne, France (© Hemis/Alamy)" alt="2025-04-16" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/16.html">2025-04-16</a> <a href="https://cn.bing.com/th?id=OHR.BeachArt_EN-US0911239616_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-16')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.SpottedDolphins_EN-US0872892049_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.SpottedDolphins_EN-US0872892049_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-15" data-desc="Atlantic spotted dolphins near Santa Maria Island, Azores, Portugal (© Jordi Chias/Minden Pictures)" alt="2025-04-15" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/15.html">2025-04-15</a> <a href="https://cn.bing.com/th?id=OHR.SpottedDolphins_EN-US0872892049_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-15')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.ThailandPagodas_EN-US8039751329_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.ThailandPagodas_EN-US8039751329_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-14" data-desc="Wat Tang Sai Temple in Ban Krut, Thailand (© Ratnakorn Piyasirisorost/Getty Images)" alt="2025-04-14" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/14.html">2025-04-14</a> <a href="https://cn.bing.com/th?id=OHR.ThailandPagodas_EN-US8039751329_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-14')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.SpaceFlight_EN-US8143075629_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.SpaceFlight_EN-US8143075629_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-13" data-desc="View from the cupola of the International Space Station above the South Pacific Ocean (© NASA)" alt="2025-04-13" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/13.html">2025-04-13</a> <a href="https://cn.bing.com/th?id=OHR.SpaceFlight_EN-US8143075629_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-13')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.TulipsWindmill_EN-US8114977846_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.TulipsWindmill_EN-US8114977846_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-12" data-desc="Tulip fields in Netherlands (© 1111IESPDJ/Getty Images)" alt="2025-04-12" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/12.html">2025-04-12</a> <a href="https://cn.bing.com/th?id=OHR.TulipsWindmill_EN-US8114977846_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-12')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.LittleFoxes_EN-US8078019606_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.LittleFoxes_EN-US8078019606_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-11" data-desc="Red fox cubs near their den (© WildMedia/Shutterstock)" alt="2025-04-11" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/11.html">2025-04-11</a> <a href="https://cn.bing.com/th?id=OHR.LittleFoxes_EN-US8078019606_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-11')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US8006377229_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US8006377229_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-10" data-desc="Blue hour in Naxos, Cyclades, Greece (© Sizun Eye/Getty Images)" alt="2025-04-10" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/10.html">2025-04-10</a> <a href="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US8006377229_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-10')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US0374867860_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US0374867860_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-10" data-desc="Blue hour in Naxos, Cyclades, Greece (© Sizun Eye/Getty Images)" alt="2025-04-10" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/10.html">2025-04-10</a> <a href="https://cn.bing.com/th?id=OHR.BlueNaxos_EN-US0374867860_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-10')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.ParoTsechu_EN-US0177055246_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.ParoTsechu_EN-US0177055246_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-09" data-desc="Women in traditional dress at the Paro Tshechu Festival in Bhutan (© Richard I'Anson/Getty Images)" alt="2025-04-09" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/09.html">2025-04-09</a> <a href="https://cn.bing.com/th?id=OHR.ParoTsechu_EN-US0177055246_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-09')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.BeaverDay_EN-US0090956170_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.BeaverDay_EN-US0090956170_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-08" data-desc="North American beaver, Moran, Wyoming (© Enrique Aguirre Aves/Getty Images)" alt="2025-04-08" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/08.html">2025-04-08</a> <a href="https://cn.bing.com/th?id=OHR.BeaverDay_EN-US0090956170_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-08')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.PeabodyBaltimore_EN-US0036943577_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.PeabodyBaltimore_EN-US0036943577_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-07" data-desc="George Peabody Library, Baltimore, Maryland (© Wim Wiskerke/Alamy)" alt="2025-04-07" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/07.html">2025-04-07</a> <a href="https://cn.bing.com/th?id=OHR.PeabodyBaltimore_EN-US0036943577_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-07')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.GaztelugatxeSunset_EN-US9970203395_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.GaztelugatxeSunset_EN-US9970203395_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-06" data-desc="Gaztelugatxe at sunset, Basque Country, Spain (© Eloi_Omella/Getty Images)" alt="2025-04-06" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/06.html">2025-04-06</a> <a href="https://cn.bing.com/th?id=OHR.GaztelugatxeSunset_EN-US9970203395_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-06')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.CherryBlossomDC_EN-US9897772834_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.CherryBlossomDC_EN-US9897772834_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-05" data-desc="The National Cherry Blossom Festival in Washington, DC (© f11photo/Getty Images)" alt="2025-04-05" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/05.html">2025-04-05</a> <a href="https://cn.bing.com/th?id=OHR.CherryBlossomDC_EN-US9897772834_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-05')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.SaguaroRainbow_EN-US3149462337_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.SaguaroRainbow_EN-US3149462337_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-04" data-desc="Rainbow over Wasson Peak, Saguaro National Park, Arizona (© Frank Staub/Getty Images)" alt="2025-04-04" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/04.html">2025-04-04</a> <a href="https://cn.bing.com/th?id=OHR.SaguaroRainbow_EN-US3149462337_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-04')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.UtahBadlands_EN-US3082813561_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.UtahBadlands_EN-US3082813561_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-03" data-desc="Sandstone formations in the badlands near Caineville, Utah (© Chris Moore/TANDEM Stills + Motion)" alt="2025-04-03" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/03.html">2025-04-03</a> <a href="https://cn.bing.com/th?id=OHR.UtahBadlands_EN-US3082813561_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-03')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.TicanFrog_EN-US3006346741_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.TicanFrog_EN-US3006346741_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-02" data-desc="Tree frog, Costa Rica (© Ondrej Prosicky/Shutterstock)" alt="2025-04-02" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/02.html">2025-04-02</a> <a href="https://cn.bing.com/th?id=OHR.TicanFrog_EN-US3006346741_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-02')">喜欢</button></p>
+</div><div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.ItalyOstuni_EN-US2964422003_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.ItalyOstuni_EN-US2964422003_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2025-04-01" data-desc="Ostuni at dusk, Apulia, Italy (© Feng Wei Photography/Getty Images)" alt="2025-04-01" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202504/01.html">2025-04-01</a> <a href="https://cn.bing.com/th?id=OHR.ItalyOstuni_EN-US2964422003_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2025-04-01')">喜欢</button></p>
 </div>
     </div>
     <div class=" w3-margin">
@@ -273,5 +347,59 @@
     }
     window.addEventListener('load', addDarkmodeWidget);
 </script>
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-prev" onclick="stepLightbox(-1)">&#10094;</span>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <span class="lightbox-next" onclick="stepLightbox(1)">&#10095;</span>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+    <script>
+        var lbImages = [];
+        var lbIndex = 0;
+        function initLightbox() {
+            lbImages = Array.prototype.slice.call(document.querySelectorAll('#img_list .thumb-img'));
+        }
+        function openLightbox(img) {
+            var i = lbImages.indexOf(img);
+            if (i < 0) { return; }
+            lbIndex = i;
+            renderLightbox();
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+        function renderLightbox() {
+            var img = lbImages[lbIndex];
+            if (!img) { return; }
+            var full = document.getElementById('lightbox-img');
+            full.src = img.getAttribute('data-full');
+            full.alt = img.getAttribute('data-date');
+            var desc = img.getAttribute('data-desc');
+            document.getElementById('lightbox-caption').textContent = desc
+                ? img.getAttribute('data-date') + ' \u00b7 ' + desc
+                : img.getAttribute('data-date');
+        }
+        function stepLightbox(step) {
+            if (!lbImages.length) { return; }
+            lbIndex = (lbIndex + step + lbImages.length) % lbImages.length;
+            renderLightbox();
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+        document.addEventListener('keydown', function (e) {
+            if (document.getElementById('lightbox').style.display !== 'flex') { return; }
+            if (e.key === 'Escape') { closeLightbox(); }
+            else if (e.key === 'ArrowLeft') { stepLightbox(-1); }
+            else if (e.key === 'ArrowRight') { stepLightbox(1); }
+        });
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) { closeLightbox(); }
+        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLightbox);
+        } else {
+            initLightbox();
+        }
+    </script>
 </body>
 </html>
