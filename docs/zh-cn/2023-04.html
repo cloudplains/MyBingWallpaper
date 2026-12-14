@@ -103,7 +103,16 @@
             .thumb-grid{ grid-template-columns: repeat(4, 1fr); }
         }
         @media (max-width: 600px){
-            .thumb-grid{ grid-template-columns: repeat(3, 1fr); }
+            /* 手机：缩略图一行一个，大图完整显示不裁切 */
+            .thumb-grid{ grid-template-columns: 1fr; gap: 14px; }
+            .bgimg-header,
+            .smallImg-header{
+                background-size: contain;
+                min-height: 45vh;
+            }
+            .hero-bar{ padding: 10px; }
+            .hero-title{ font-size: 17px; }
+            .hero-desc{ font-size: 13px; }
         }
         .lightbox{
             position: fixed;
