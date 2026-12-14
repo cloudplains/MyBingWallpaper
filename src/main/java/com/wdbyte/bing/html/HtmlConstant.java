@@ -45,29 +45,40 @@ public final class HtmlConstant {
      */
     public static final class ImgCard {
         public static final String VAR_IMG_CARD_LIST = "${img_card_list}";
-        private static final String VAR_IMG_CARD_URL = "${img_card_url}";
         private static final String VAR_IMG_DETAIL_URL = "${img_detail_url}";
         private static final String VAR_IMG_CRARD_REGION = "${img_card_region}";
+        private static final String VAR_IMG_CARD_DESC = "${img_card_desc}";
 
         private static final String VAR_IMG_CARD_DOWNLOAD_URL_PREVIEW = "${img_card_download_url_preview}";
         private static final String VAR_IMG_CARD_DOWNLOAD_URL = "${img_card_download_url}";
         private static final String VAR_IMG_CARD_DATE = "${img_card_date}";
         private static final String IMG_CARD = ""
-            + "<div class=\"w3-third \" style=\"position: relative;height:249px\">\n"
-            + "  <img class=\"smallImg\" src=\"${img_card_url}&pid=hp&w=50\"  style=\"width:95%;\" />"
-            + "<a href=\"${img_detail_url}\"  target=\"_blank\"> <img class=\"bigImg w3-hover-shadow\" src=\"${img_card_download_url_preview}&pid=hp&w=384&h=216&rs=1&c=4\" style=\"width:95%\" onload=\"imgloading(this)\"></a>\n"
-            + " <p>${img_card_date} <a href=\"${img_card_download_url}\" target=\"_blank\">Download 4k</a> "
-            + "<button class=\"like-button img-btn\" onclick=\"updateLove('${img_card_region}','${img_card_date}')\">喜欢</button>"
-            + "</p>\n"
+            + "<div class=\"thumb\">\n"
+            + "  <img class=\"thumb-img\" src=\"${img_card_download_url_preview}&pid=hp&w=384&h=216&rs=1&c=4\""
+            + " data-full=\"${img_card_download_url}\" data-date=\"${img_card_date}\" data-desc=\"${img_card_desc}\""
+            + " alt=\"${img_card_date}\" loading=\"lazy\" onclick=\"openLightbox(this)\">\n"
+            + "  <p class=\"thumb-meta\"><a href=\"${img_detail_url}\">${img_card_date}</a>"
+            + " <a href=\"${img_card_download_url}\" target=\"_blank\">Download 4k</a> "
+            + "<button class=\"like-button img-btn\" onclick=\"updateLove('${img_card_region}','${img_card_date}')\">喜欢</button></p>\n"
             + "</div>";
 
         public static String getImgCard(Images bingImage, String regionKey) {
-            String result = IMG_CARD.replace(VAR_IMG_CARD_URL, bingImage.getSimpleUrl());
-            result = result.replace(VAR_IMG_CARD_DOWNLOAD_URL_PREVIEW, bingImage.getSimpleUrl());
+            // 顺序有讲究：先替换更长的 preview 占位符，否则会把 download_url 截断
+            String result = IMG_CARD.replace(VAR_IMG_CARD_DOWNLOAD_URL_PREVIEW, bingImage.getSimpleUrl());
             result = result.replace(VAR_IMG_CARD_DOWNLOAD_URL, bingImage.getUrl());
             result = result.replace(VAR_IMG_DETAIL_URL, bingImage.getDetailUrlPath());
+            result = result.replace(VAR_IMG_CARD_DATE, bingImage.getDate());
+            result = result.replace(VAR_IMG_CARD_DESC, escapeHtml(bingImage.getDesc()));
             result = result.replace(VAR_IMG_CRARD_REGION, regionKey);
-            return result.replace(VAR_IMG_CARD_DATE, bingImage.getDate());
+            return result;
+        }
+
+        private static String escapeHtml(String value) {
+            if (value == null) {
+                return "";
+            }
+            return value.replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;").replace("\"", "&quot;");
         }
     }
 
