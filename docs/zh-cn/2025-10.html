@@ -19,6 +19,7 @@
         .bgimg-header {
             background-image: url("https://cn.bing.com/th?id=OHR.BranCastle_ZH-CN3879660917_UHD.jpg&pid=hp&w=2000");
             height: 103%;
+            min-height: 70vh;
             position: relative;
             background-position: center;
             background-repeat: no-repeat;
@@ -31,6 +32,7 @@
             -webkit-filter: blur(15px);
             position: relative;
             height: 103%;
+            min-height: 70vh;
             background-position: center;
             background-repeat: no-repeat;
             background-size: cover;
@@ -144,10 +146,23 @@
             color: #eee;
             font-size: 15px;
         }
+        .lightbox-links{
+            position: absolute;
+            bottom: 52px;
+            width: 100%;
+            text-align: center;
+        }
+        .lightbox-links a{
+            color: #fff;
+            margin: 0 10px;
+            font-size: 14px;
+            text-decoration: underline;
+            opacity: .85;
+        }
+        .lightbox-links a:hover{ opacity: 1; }
         .hero-caption{
-            max-width: 62%;
-            background: linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,0));
-            border-radius: 0 10px 0 0;
+            max-width: 34%;
+            text-align: right;
         }
         .hero-caption h1,
         .hero-caption h5{
@@ -156,8 +171,19 @@
         }
         .hero-desc{
             margin: 0;
-            font-size: 15px;
+            font-size: 14px;
             text-shadow: 0 1px 3px rgba(0,0,0,.65);
+        }
+        .hero-dl{
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 13px;
+            color: #fff;
+            text-decoration: underline;
+            text-shadow: 0 1px 3px rgba(0,0,0,.6);
+        }
+        .hero-dl:hover{
+            opacity: .8;
         }
     </style>
     <script>
@@ -202,12 +228,13 @@
 <body>
 <div class="smallImg-header"></div> <!-- 模糊的小图 -->
 <div class="bgimg-header">
-    <div class="w3-display-bottomleft w3-padding w3-text-white hero-caption">
+    <div class="w3-display-topright w3-padding w3-text-white hero-caption">
         <h1 class="w3-hide-medium w3-hide-small w3-xxlarge">Bing Wallpaper(2025-10)</h1>
-        <div class="w3-text-light-grey" style="max-width: 640px">
+        <div class="w3-text-light-grey">
             <p class="hero-desc">布兰城堡入口, 布拉索夫, 罗马尼亚 (© blue sky in my pocket/Getty Images)</p>
         </div>
         <h5 class="w3-hide-large" style="white-space:nowrap">Bing Wallpaper</h5>
+        <a class="hero-dl" href="https://cn.bing.com/th?id=OHR.BranCastle_ZH-CN3879660917_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">下载 4K</a>
     </div>
 </div>
 <menu class="w3-display-container w3-content w3-center" style="max-width:100%; height: 10px">
@@ -371,6 +398,10 @@
         <img class="lightbox-img" id="lightbox-img" src="" alt="">
         <span class="lightbox-next" onclick="stepLightbox(1)">&#10095;</span>
         <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-links">
+            <a id="lightbox-4k" href="#" target="_blank">下载 4K</a>
+            <a id="lightbox-1080" href="#" target="_blank">1080P</a>
+        </div>
     </div>
     <script>
         var lbImages = [];
@@ -390,6 +421,10 @@
             if (!img) { return; }
             var full = document.getElementById('lightbox-img');
             full.src = img.getAttribute('data-full');
+            var fullUrl = img.getAttribute('data-full') || '';
+            document.getElementById('lightbox-4k').href = fullUrl;
+            document.getElementById('lightbox-1080').href =
+                fullUrl ? fullUrl.replace('w=3840&h=2160', 'w=1920') : '#';
             full.alt = img.getAttribute('data-date');
             var desc = img.getAttribute('data-desc');
             document.getElementById('lightbox-caption').textContent = desc
