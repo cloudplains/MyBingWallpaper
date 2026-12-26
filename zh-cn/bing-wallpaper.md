@@ -1,4 +1,6 @@
 ## Bing Wallpaper
+2026-12-26 | [峰区国家公园，德比郡，英格兰 (© Pete Rowbottom/Getty Images)](https://cn.bing.com/th?id=OHR.DerbyshireSnow_ZH-CN5725497492_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4) 
+
 2026-12-24 | [圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)](https://cn.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4) 
 
 2026-12-23 | [穹顶餐厅，爱丁堡，苏格兰 (© Chris Mitchell Photography/Getty Images)](https://cn.bing.com/th?id=OHR.EdinburghHoliday_ZH-CN6209444620_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4) 
