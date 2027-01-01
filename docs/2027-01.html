@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>必应壁纸 | Bing Wallpaper</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="每日必应超清壁纸（4K）">
+    <meta name="keywords" content="bing wallpaper, 必应壁纸, 必应4k壁纸, 必应超清壁纸, 壁纸">
+    <link rel="stylesheet" href="/css/w3.css">
+    <link rel="icon" href="/img/fav.jpg">
+    <script src="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/fuse.js/6.5.3/fuse.min.js" async></script>
+    <script src="/js/w3.js" async></script>
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+        }
+        .bgimg-header {
+            background-image: url("https://cn.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg&pid=hp&w=2000");
+            height: 103%;
+            min-height: 70vh;
+            position: relative;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: none; /* 最初隐藏大图 */
+        }
+        .smallImg-header {
+            background-image: url("https://cn.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg&pid=hp&w=480"); /* 使用小图 */
+            filter: blur(15px);
+            -webkit-filter: blur(15px);
+            position: relative;
+            height: 103%;
+            min-height: 70vh;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transition: opacity 5s; /* 平滑过渡效果 */
+        }
+        .bigImg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            border-radius: 10px;
+        }
+        .smallImg{
+            filter: blur(15px);
+            -webkit-filter: blur(15px);
+        }
+        .w3-tag{
+            border-radius: 8px;
+        }
+        .img-btn{
+            background: rgba(255, 255, 255, 0.43);
+            border: none;
+            cursor: pointer;
+            display: none;
+            position: absolute;
+            right: 30px;
+            top: 10px;
+            border-radius: 8px;
+        }
+        .img-btn:hover{
+            color:#fff!important;background-color:#4CAF50!important;
+            box-shadow:0 8px 16px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19)
+        }
+        .darkmode--activated .w3-third p {
+            color:white;
+        }
+        .thumb-grid{
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            padding: 4px 16px 16px;
+        }
+        .thumb{
+            position: relative;
+            text-align: center;
+        }
+        .thumb-img{
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: zoom-in;
+        }
+        .thumb-img:hover{
+            opacity: .85;
+        }
+        .thumb-meta{
+            font-size: 13px;
+            margin: 6px 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 1300px){
+            .thumb-grid{ grid-template-columns: repeat(6, 1fr); }
+        }
+        @media (max-width: 900px){
+            .thumb-grid{ grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 600px){
+            /* 手机：缩略图一行一个，大图完整显示不裁切 */
+            .thumb-grid{ grid-template-columns: 1fr; gap: 14px; }
+            .bgimg-header,
+            .smallImg-header{
+                /* 按视口宽度算高度（16:9），contain 下不留白 */
+                background-size: contain;
+                height: 56vw;
+            }
+            .hero-bar{ padding: 10px; }
+            .hero-title{ font-size: 17px; }
+            .hero-desc{ font-size: 13px; }
+        }
+        .lightbox{
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, .92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-img{
+            max-width: 92vw;
+            max-height: 86vh;
+            box-shadow: 0 0 30px rgba(0, 0, 0, .6);
+        }
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next{
+            position: absolute;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            line-height: 1;
+        }
+        .lightbox-close{ top: 14px; right: 22px; font-size: 38px; }
+        .lightbox-prev,
+        .lightbox-next{
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 42px;
+            padding: 12px 16px;
+        }
+        .lightbox-prev{ left: 8px; }
+        .lightbox-next{ right: 8px; }
+        .lightbox-caption{
+            position: absolute;
+            bottom: 18px;
+            width: 100%;
+            text-align: center;
+            color: #eee;
+            font-size: 15px;
+        }
+        .lightbox-links{
+            position: absolute;
+            bottom: 52px;
+            width: 100%;
+            text-align: center;
+        }
+        .lightbox-links a{
+            color: #fff;
+            margin: 0 10px;
+            font-size: 14px;
+            text-decoration: underline;
+            opacity: .85;
+        }
+        .lightbox-links a:hover{ opacity: 1; }
+        .hero-bar{
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 10px 16px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+        .hero-title{
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .hero-desc{
+            flex: 1;
+            min-width: 200px;
+            color: #555;
+            font-size: 14px;
+        }
+        .hero-dl{
+            font-size: 14px;
+            color: #1a5fb4;
+            text-decoration: none;
+        }
+        .hero-dl:hover{
+            text-decoration: underline;
+        }
+    </style>
+    <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?b59b4b29843942e412b704c39cc7363a";
+      var s = document.getElementsByTagName("script")[0]; 
+      s.parentNode.insertBefore(hm, s);
+    })();
+    </script>
+
+</head>
+<script>
+    function headerImgloading() {
+        var bgImg = document.querySelector('.bgimg-header');
+        var smallImg = document.querySelector('.smallImg-header');
+        // 创建一个新的图片对象以监控加载状态
+        var img = new Image();
+        img.src = 'https://cn.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg&pid=hp&w=2000'; // 从背景图中提取URL
+        // 小图逐渐变透明
+        smallImg.style.opacity = 0.3;
+        img.onload = function() {
+            // 当大图加载完成时，首先显示大图
+            bgImg.style.display = "block";
+            smallImg.style.display = "none";
+        };
+    }
+    window.onload = headerImgloading; // 页面加载时执行
+    function imgloading(oImg) {
+        var n = 0;
+        var timer = setInterval(function () {
+            n++;
+            oImg.style.opacity = n * n / 50;
+            if (n * n >= 50) {
+                clearInterval(timer);
+            }
+            ;
+        }, 50);
+    };
+</script>
+<body>
+<div class="smallImg-header"></div> <!-- 模糊的小图 -->
+<div class="bgimg-header"></div>
+<div class="hero-bar">
+    <span class="hero-title">Bing Wallpaper(2027-01)</span>
+    <span class="hero-desc">Big Ben at midnight on New Year's Eve, London, England (© oversnap/Getty Images)</span>
+    <a class="hero-dl" href="https://cn.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">下载 4K</a>
+</div>
+<menu class="w3-display-container w3-content w3-center" style="max-width:100%; height: 10px">
+    <div class="w3-bar w3-light-grey w3-round w3-display-bottommiddle w3-card  w3-round-xlarge">
+        <a href="/" class="w3-bar-item w3-button w3-hover-green">首页</a>
+        <a href="#portfolio" class="w3-bar-item w3-button w3-hover-green"  onclick="w3_open()">归档</a>
+        <a href="/zh-cn/" class="w3-bar-item w3-button w3-hover-green">中国</a>
+        <a href="https://github.com/cloudplains/MyBingWallpaper" target="_blank" class="w3-bar-item w3-button w3-hover-green  w3-hide-small">GitHub</a>
+        <input id="search" type="text" class="w3-bar-item w3-input w3-round-xlarge w3-hide-small" placeholder="找壁纸" style="width: 150px">
+    </div>
+</menu>
+
+<!-- Sidebar (hidden by default) -->
+<sidebar class="w3-sidebar w3-bar-block w3-card w3-top w3-xlarge w3-animate-left" style="display:none;z-index:2;max-width:200px;min-width:100px" id="mySidebar">
+    <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button">收起</a>
+    <a href="2027-01.html" onclick="w3_close()" class="w3-bar-item w3-button w3-green w3-large">2027-01</a><a href="2026-12.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-12</a><a href="2026-11.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-11</a><a href="2026-10.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-10</a><a href="2026-09.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-09</a><a href="2026-08.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-08</a><a href="2026-07.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-07</a><a href="2026-06.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-06</a><a href="2026-05.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-05</a><a href="2026-04.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-04</a><a href="2026-03.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-03</a><a href="2026-02.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-02</a><a href="2026-01.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2026-01</a><a href="2025-12.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-12</a><a href="2025-11.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-11</a><a href="2025-10.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-10</a><a href="2025-09.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-09</a><a href="2025-08.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-08</a><a href="2025-07.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-07</a><a href="2025-06.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-06</a><a href="2025-05.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-05</a><a href="2025-04.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-04</a><a href="2025-03.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-03</a><a href="2025-02.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-02</a><a href="2025-01.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2025-01</a><a href="2024-12.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-12</a><a href="2024-11.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-11</a><a href="2024-10.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-10</a><a href="2024-09.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-09</a><a href="2024-08.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-08</a><a href="2024-07.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-07</a><a href="2024-06.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-06</a><a href="2024-05.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-05</a><a href="2024-04.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-04</a><a href="2024-03.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-03</a><a href="2024-02.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-02</a><a href="2024-01.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2024-01</a><a href="2023-12.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-12</a><a href="2023-11.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-11</a><a href="2023-10.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-10</a><a href="2023-09.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-09</a><a href="2023-08.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-08</a><a href="2023-07.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-07</a><a href="2023-06.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-06</a><a href="2023-05.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-05</a><a href="2023-04.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-04</a><a href="2023-03.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-03</a><a href="2023-02.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-02</a><a href="2023-01.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2023-01</a><a href="2022-12.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-12</a><a href="2022-11.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-11</a><a href="2022-10.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-10</a><a href="2022-09.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-09</a><a href="2022-08.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-08</a><a href="2022-07.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-07</a><a href="2022-06.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-06</a><a href="2022-05.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-05</a><a href="2022-04.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-04</a><a href="2022-03.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-03</a><a href="2022-02.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-02</a><a href="2022-01.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2022-01</a><a href="2021-12.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-12</a><a href="2021-11.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-11</a><a href="2021-10.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-10</a><a href="2021-09.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-09</a><a href="2021-08.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-08</a><a href="2021-07.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-07</a><a href="2021-06.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-06</a><a href="2021-05.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-05</a><a href="2021-04.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-04</a><a href="2021-03.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-03</a><a href="2021-02.html" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-green w3-large">2021-02</a>
+</sidebar>
+
+
+<div class="w3-main w3-content w3-padding" style="max-width:1600px;">
+
+    <!-- First Photo Grid-->
+    <div class="thumb-grid" id="img_list">
+        <div class="thumb">
+  <img class="thumb-img" src="https://cn.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg&pid=hp&w=384&h=216&rs=1&c=4" data-full="https://cn.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" data-date="2027-01-01" data-desc="Big Ben at midnight on New Year's Eve, London, England (© oversnap/Getty Images)" alt="2027-01-01" loading="lazy" onclick="openLightbox(this)">
+  <p class="thumb-meta"><a href="day/202701/01.html">2027-01-01</a> <a href="https://cn.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=3840&h=2160&rs=1&c=4" target="_blank">Download 4k</a> <button class="like-button img-btn" onclick="updateLove('en-us','2027-01-01')">喜欢</button></p>
+</div>
+    </div>
+    <div class=" w3-margin">
+        <div class="w3-container">
+            <h4>历史归档：</h4>
+        </div>
+        <div class="w3-container w3-white">
+            <p>
+                <a href="2027-01.html">2027-01</a> | <a href="2026-12.html">2026-12</a> | <a href="2026-11.html">2026-11</a> | <a href="2026-10.html">2026-10</a> | <a href="2026-09.html">2026-09</a> | <a href="2026-08.html">2026-08</a> | <a href="2026-07.html">2026-07</a> | <a href="2026-06.html">2026-06</a><br><a href="2026-05.html">2026-05</a> | <a href="2026-04.html">2026-04</a> | <a href="2026-03.html">2026-03</a> | <a href="2026-02.html">2026-02</a> | <a href="2026-01.html">2026-01</a> | <a href="2025-12.html">2025-12</a> | <a href="2025-11.html">2025-11</a> | <a href="2025-10.html">2025-10</a><br><a href="2025-09.html">2025-09</a> | <a href="2025-08.html">2025-08</a> | <a href="2025-07.html">2025-07</a> | <a href="2025-06.html">2025-06</a> | <a href="2025-05.html">2025-05</a> | <a href="2025-04.html">2025-04</a> | <a href="2025-03.html">2025-03</a> | <a href="2025-02.html">2025-02</a><br><a href="2025-01.html">2025-01</a> | <a href="2024-12.html">2024-12</a> | <a href="2024-11.html">2024-11</a> | <a href="2024-10.html">2024-10</a> | <a href="2024-09.html">2024-09</a> | <a href="2024-08.html">2024-08</a> | <a href="2024-07.html">2024-07</a> | <a href="2024-06.html">2024-06</a><br><a href="2024-05.html">2024-05</a> | <a href="2024-04.html">2024-04</a> | <a href="2024-03.html">2024-03</a> | <a href="2024-02.html">2024-02</a> | <a href="2024-01.html">2024-01</a> | <a href="2023-12.html">2023-12</a> | <a href="2023-11.html">2023-11</a> | <a href="2023-10.html">2023-10</a><br><a href="2023-09.html">2023-09</a> | <a href="2023-08.html">2023-08</a> | <a href="2023-07.html">2023-07</a> | <a href="2023-06.html">2023-06</a> | <a href="2023-05.html">2023-05</a> | <a href="2023-04.html">2023-04</a> | <a href="2023-03.html">2023-03</a> | <a href="2023-02.html">2023-02</a><br><a href="2023-01.html">2023-01</a> | <a href="2022-12.html">2022-12</a> | <a href="2022-11.html">2022-11</a> | <a href="2022-10.html">2022-10</a> | <a href="2022-09.html">2022-09</a> | <a href="2022-08.html">2022-08</a> | <a href="2022-07.html">2022-07</a> | <a href="2022-06.html">2022-06</a><br><a href="2022-05.html">2022-05</a> | <a href="2022-04.html">2022-04</a> | <a href="2022-03.html">2022-03</a> | <a href="2022-02.html">2022-02</a> | <a href="2022-01.html">2022-01</a> | <a href="2021-12.html">2021-12</a> | <a href="2021-11.html">2021-11</a> | <a href="2021-10.html">2021-10</a><br><a href="2021-09.html">2021-09</a> | <a href="2021-08.html">2021-08</a> | <a href="2021-07.html">2021-07</a> | <a href="2021-06.html">2021-06</a> | <a href="2021-05.html">2021-05</a> | <a href="2021-04.html">2021-04</a> | <a href="2021-03.html">2021-03</a> | <a href="2021-02.html">2021-02</a><br>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="w3-center w3-light-grey w3-padding-48 w3-large">
+    <p>本站所有图片均来源于必应搜索</p>
+</footer>
+
+<script src="/js/love.js"></script>
+<script src="/js/search.js"></script>
+<script>
+    // Script to open and close sidebar
+    function w3_open() {
+        document.getElementById("mySidebar").style.display = "block";
+    }
+
+    function w3_close() {
+        document.getElementById("mySidebar").style.display = "none";
+    }
+</script>
+<script src="https://jsdelivr.wdbyte.com/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+<script>
+    function addDarkmodeWidget() {
+        const options = {
+            label: '🌓'
+        }
+        new Darkmode(options).showWidget();
+    }
+    window.addEventListener('load', addDarkmodeWidget);
+</script>
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-prev" onclick="stepLightbox(-1)">&#10094;</span>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <span class="lightbox-next" onclick="stepLightbox(1)">&#10095;</span>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-links">
+            <a id="lightbox-4k" href="#" target="_blank">下载 4K</a>
+            <a id="lightbox-1080" href="#" target="_blank">1080P</a>
+        </div>
+    </div>
+    <script>
+        var lbImages = [];
+        var lbIndex = 0;
+        function initLightbox() {
+            lbImages = Array.prototype.slice.call(document.querySelectorAll('#img_list .thumb-img'));
+        }
+        function openLightbox(img) {
+            var i = lbImages.indexOf(img);
+            if (i < 0) { return; }
+            lbIndex = i;
+            renderLightbox();
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+        function renderLightbox() {
+            var img = lbImages[lbIndex];
+            if (!img) { return; }
+            var full = document.getElementById('lightbox-img');
+            full.src = img.getAttribute('data-full');
+            var fullUrl = img.getAttribute('data-full') || '';
+            document.getElementById('lightbox-4k').href = fullUrl;
+            document.getElementById('lightbox-1080').href =
+                fullUrl ? fullUrl.replace('w=3840&h=2160', 'w=1920') : '#';
+            full.alt = img.getAttribute('data-date');
+            var desc = img.getAttribute('data-desc');
+            document.getElementById('lightbox-caption').textContent = desc
+                ? img.getAttribute('data-date') + ' \u00b7 ' + desc
+                : img.getAttribute('data-date');
+        }
+        function stepLightbox(step) {
+            if (!lbImages.length) { return; }
+            lbIndex = (lbIndex + step + lbImages.length) % lbImages.length;
+            renderLightbox();
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+        document.addEventListener('keydown', function (e) {
+            if (document.getElementById('lightbox').style.display !== 'flex') { return; }
+            if (e.key === 'Escape') { closeLightbox(); }
+            else if (e.key === 'ArrowLeft') { stepLightbox(-1); }
+            else if (e.key === 'ArrowRight') { stepLightbox(1); }
+        });
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) { closeLightbox(); }
+        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLightbox);
+        } else {
+            initLightbox();
+        }
+    </script>
+</body>
+</html>
